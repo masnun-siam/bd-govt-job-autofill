@@ -1,47 +1,52 @@
 # Teletalk Form Filler — Chrome Extension
 
-Auto-fills Bangladeshi government job application forms on Teletalk portals.
+Chrome extension that auto-fills Bangladeshi government job application forms on Teletalk portals.
 
 ## Install
 
 1. Open `chrome://extensions/`
 2. Enable **Developer mode** (top right)
 3. Click **Load unpacked**
-4. Select the `extension/` folder
+4. Select this `extension/` folder
 
 ## Usage
 
-1. Open a Teletalk job application form (e.g., `apply.teletalk.com.bd`)
-2. Click the extension icon in the toolbar
-3. Fill in your personal details (one-time setup)
-4. Click **💾 Save** to store your info
-5. Click **🚀 Fill Form** to auto-fill the page
-6. Solve CAPTCHA manually → Submit
+1. Click the extension icon
+2. Click **⚙️ Open Settings**
+3. Fill in your details across all sections
+4. Click **💾 Save Settings**
+5. Open a Teletalk job form (e.g. `kb.teletalk.com.bd/application.php`)
+6. Click extension icon → **🚀 Fill Form**
+7. Solve CAPTCHA → Submit
 
-Your settings persist across browser sessions via `chrome.storage.sync`.
+## Settings Sections
 
-## Settings
+| Section | Fields |
+|---------|--------|
+| **Basic Info** | Name (EN+BN), parents, DOB, religion, gender, NID, birth reg, passport, marital status, mobile, email, quota |
+| **Present Address** | Care of, village, district (64 options), upazila (auto-populates), post, postcode |
+| **Permanent Address** | Same-as-present checkbox or manual entry |
+| **SSC** | Exam type, roll, board (16 options), group, result type, GPA, year |
+| **HSC** | Same as SSC with 10 exam type options |
+| **Graduation** | Exam type, university (242 options), subject (96 options), year, result, duration |
+| **Masters** | Same as graduation with 189 subject options |
 
-All form fields are organized in collapsible sections:
+## How It Works
 
-- **Basic Info** — Name, parents, DOB, religion, gender, marital status, mobile, email, quota
-- **Present Address** — Care of, village, district (select), upazila (auto-populates), post, postcode
-- **Permanent Address** — Same-as checkbox or manual entry
-- **SSC** — Exam type, roll, board, group, result type, GPA, year
-- **HSC** — Same structure as SSC
-- **Graduation** — Exam type, university, year, subject, result, duration
+- Uses `chrome.scripting.executeScript` with `world: "MAIN"` to inject fill logic into page context
+- Accesses jQuery and form's native event handlers directly
+- Settings stored in `chrome.storage.sync` (syncs across Chrome instances)
+- Each fill step wrapped in try-catch — one failure doesn't stop the rest
 
-## District/Upazila Codes
+## Permissions
 
-The extension includes common districts and Dhaka upazilas. To add more upazilas, edit the `ALL_UPAZILAS` array in `popup.js`. Search the form page source for `upazilaThanaList` to find codes.
+- `storage` — persist settings
+- `scripting` — inject fill script into form page
+- `activeTab` — access current tab
+- `*://*.teletalk.com.bd/*` — run on any Teletalk subdomain
 
-## University/Subject Codes
+## Troubleshooting
 
-For Graduation, enter the numeric code from the form's `subjectDegreeListGRA` or `subjectDegreeListMAS` arrays. Search the form page source to find the correct codes.
-
-## Notes
-
-- **CAPTCHA** cannot be auto-filled — solve manually
-- Cascading dropdowns (district→upazila, exam→group) handle delays automatically
-- If some fields don't fill, wait 2 seconds and click Fill Form again
-- The extension only activates on `apply.teletalk.com.bd` pages
+- **"Open a Teletalk form page first"** — you're not on a `*.teletalk.com.bd` page
+- **Fields don't fill** — wait 2s and click Fill Form again (cascading dropdowns need time)
+- **Wrong district codes** — the extension has all 64 districts with correct Teletalk codes
