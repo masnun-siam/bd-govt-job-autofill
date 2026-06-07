@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Auto-fills Bangladeshi government job application forms on Teletalk portals",
   "permissions": ["storage", "scripting", "activeTab"],
-  "host_permissions": ["*://apply.teletalk.com.bd/*"],
+  "host_permissions": ["*://*.teletalk.com.bd/*"],
   "options_page": "options.html",
   "action": {
     "default_popup": "popup.html",

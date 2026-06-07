@@ -22,7 +22,7 @@ async function fillForm() {
     return;
   }
 
-  if (!tab.url?.includes("apply.teletalk.com.bd")) {
+  if (!tab.url?.includes("teletalk.com.bd")) {
     setStatus("❌ Open a Teletalk form page first", "error");
     return;
   }
