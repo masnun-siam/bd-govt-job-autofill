@@ -12,7 +12,7 @@ const DISTRICTS = [
   { code: "26", name: "Feni" }, { code: "27", name: "Khagrachhari" },
   { code: "28", name: "Lakshmipur" }, { code: "29", name: "Noakhali" },
   { code: "30", name: "Rangamati" }, { code: "31", name: "Dhaka" },
-  { code: "32", name: "Faridganj" }, { code: "33", name: "Gazipur" },
+  { code: "32", name: "Faridpur" }, { code: "33", name: "Gazipur" },
   { code: "34", name: "Gopalganj" }, { code: "35", name: "Jamalpur" },
   { code: "36", name: "Kishoreganj" }, { code: "37", name: "Madaripur" },
   { code: "38", name: "Manikganj" }, { code: "39", name: "Munshiganj" },
