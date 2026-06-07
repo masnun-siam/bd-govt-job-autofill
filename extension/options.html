@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Teletalk Form Filler — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="header">
+    <h1>📋 Teletalk Form Filler — Settings</h1>
+    <p class="subtitle">Fill your info once, reuse forever</p>
+  </div>
+
+  <div class="container">
+    <form id="settingsForm">
+
+      <!-- Basic Info -->
+      <details open>
+        <summary>👤 Basic Info</summary>
+        <div class="fields">
+          <div class="row">
+            <label>Full Name (EN)
+              <input type="text" id="name" placeholder="MD SARWAR JAHAN">
+            </label>
+            <label>Full Name (BN)
+              <input type="text" id="name_bn" placeholder="মোঃ সারোয়ার জাহান">
+            </label>
+          </div>
+          <div class="row">
+            <label>Father's Name (EN)
+              <input type="text" id="father" placeholder="MD KAMALUZZAMAN">
+            </label>
+            <label>Father's Name (BN)
+              <input type="text" id="father_bn" placeholder="মোঃ কামালুজ্জামান">
+            </label>
+          </div>
+          <div class="row">
+            <label>Mother's Name (EN)
+              <input type="text" id="mother" placeholder="FATIMA BEGUM">
+            </label>
+            <label>Mother's Name (BN)
+              <input type="text" id="mother_bn" placeholder="ফাতেমা বেগম">
+            </label>
+          </div>
+          <div class="row">
+            <label>Date of Birth
+              <input type="date" id="dob">
+            </label>
+            <label>Religion
+              <select id="religion">
+                <option value="1">Islam</option>
+                <option value="2">Hinduism</option>
+                <option value="3">Buddhism</option>
+                <option value="4">Christianity</option>
+                <option value="5">Other</option>
+              </select>
+            </label>
+            <label>Gender
+              <select id="gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Third Gender">Third Gender</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Marital Status
+              <select id="marital_status">
+                <option value="Single">Single</option>
+                <option value="Married">Married</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label id="spouseLabel" class="hidden">Spouse Name
+              <input type="text" id="spouse_name" placeholder="Required if Married">
+            </label>
+          </div>
+          <div class="row">
+            <label>Mobile
+              <input type="tel" id="mobile" placeholder="01700000000">
+            </label>
+            <label>Email
+              <input type="email" id="email" placeholder="example@email.com">
+            </label>
+          </div>
+          <div class="row">
+            <label>Quota
+              <select id="quota">
+                <option value="8">Not Applicable</option>
+                <option value="1">Freedom Fighter</option>
+                <option value="2">Martyred Freedom Fighter</option>
+                <option value="3">War Heroine</option>
+                <option value="4">Physically Challenged</option>
+                <option value="6">Ethnic Minority</option>
+                <option value="7">Third Gender</option>
+              </select>
+            </label>
+            <label id="quotaDetailsLabel" class="hidden">Quota Details
+              <input type="text" id="quota_details" placeholder="Describe your quota">
+            </label>
+            <label>Departmental Status
+              <select id="dep_status">
+                <option value="5">Not Applicable</option>
+                <option value="1">Government</option>
+                <option value="2">Semi-Government</option>
+                <option value="3">Autonomous</option>
+                <option value="4">Departmental Candidate</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <!-- Present Address -->
+      <details>
+        <summary>📍 Present Address</summary>
+        <div class="fields">
+          <label>Care Of
+            <input type="text" id="present_careof" placeholder="Father/Husband name">
+          </label>
+          <label>Village / Road / House
+            <input type="text" id="present_village" placeholder="123, MIRPUR-10, ROAD-5, HOUSE-12">
+          </label>
+          <div class="row">
+            <label>District
+              <select id="present_district"></select>
+            </label>
+            <label>Upazila / Thana
+              <select id="present_upazila">
+                <option value="">-- Select District first --</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Post Office
+              <input type="text" id="present_post" placeholder="MIRPUR">
+            </label>
+            <label>Postcode
+              <input type="text" id="present_postcode" placeholder="1216">
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <!-- Permanent Address -->
+      <details>
+        <summary>🏠 Permanent Address</summary>
+        <div class="fields">
+          <label class="checkbox-label">
+            <input type="checkbox" id="same_as_present" checked>
+            Same as Present Address
+          </label>
+          <div id="permFields" class="hidden">
+            <label>Care Of
+              <input type="text" id="permanent_careof">
+            </label>
+            <label>Village / Road / House
+              <input type="text" id="permanent_village">
+            </label>
+            <div class="row">
+              <label>District
+                <select id="permanent_district"></select>
+              </label>
+              <label>Upazila / Thana
+                <select id="permanent_upazila">
+                  <option value="">-- Select District first --</option>
+                </select>
+              </label>
+            </div>
+            <div class="row">
+              <label>Post Office
+                <input type="text" id="permanent_post">
+              </label>
+              <label>Postcode
+                <input type="text" id="permanent_postcode">
+              </label>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- SSC -->
+      <details>
+        <summary>🎓 SSC / Equivalent</summary>
+        <div class="fields">
+          <div class="row">
+            <label>Exam Type
+              <select id="ssc_exam">
+                <option value="1">SSC</option>
+                <option value="2">Dakhil</option>
+                <option value="3">SSC Vocational</option>
+                <option value="4">O Level</option>
+                <option value="5">SSC Equivalent</option>
+                <option value="6">Dakhil Vocational</option>
+              </select>
+            </label>
+            <label>Roll
+              <input type="text" id="ssc_roll" placeholder="123456">
+            </label>
+            <label>Board
+              <select id="ssc_board">
+                <option value="11">Barishal</option>
+                <option value="12">Chattogram</option>
+                <option value="13">Cumilla</option>
+                <option value="14">Dhaka</option>
+                <option value="15">Dinajpur</option>
+                <option value="16">Jashore</option>
+                <option value="17">Madrasah</option>
+                <option value="18">Mymensingh</option>
+                <option value="19">Rajshahi</option>
+                <option value="20">Sylhet</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Group
+              <select id="ssc_group">
+                <option value="1">Science</option>
+                <option value="2">Humanities</option>
+                <option value="3">Business Studies</option>
+                <option value="4">General</option>
+                <option value="99">Other</option>
+              </select>
+            </label>
+            <label>Result Type
+              <select id="ssc_result_type">
+                <option value="1">1st Division</option>
+                <option value="2">2nd Division</option>
+                <option value="3">3rd Division</option>
+                <option value="4">GPA (out of 4)</option>
+                <option value="5">GPA (out of 5)</option>
+              </select>
+            </label>
+            <label id="sscResultLabel" class="hidden">GPA
+              <input type="text" id="ssc_result" placeholder="5.00">
+            </label>
+            <label>Passing Year
+              <input type="text" id="ssc_year" placeholder="2016">
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <!-- HSC -->
+      <details>
+        <summary>🎓 HSC / Equivalent</summary>
+        <div class="fields">
+          <div class="row">
+            <label>Exam Type
+              <select id="hsc_exam">
+                <option value="1">HSC</option>
+                <option value="2">Alim</option>
+                <option value="3">Business Management</option>
+                <option value="4">Diploma in Engineering</option>
+                <option value="5">A Level</option>
+                <option value="6">HSC Equivalent</option>
+              </select>
+            </label>
+            <label>Roll
+              <input type="text" id="hsc_roll" placeholder="654321">
+            </label>
+            <label>Board
+              <select id="hsc_board">
+                <option value="11">Barishal</option>
+                <option value="12">Chattogram</option>
+                <option value="13">Cumilla</option>
+                <option value="14">Dhaka</option>
+                <option value="15">Dinajpur</option>
+                <option value="16">Jashore</option>
+                <option value="17">Madrasah</option>
+                <option value="18">Mymensingh</option>
+                <option value="19">Rajshahi</option>
+                <option value="20">Sylhet</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>Group
+              <select id="hsc_group">
+                <option value="1">Science</option>
+                <option value="2">Humanities</option>
+                <option value="3">Business Studies</option>
+                <option value="4">General</option>
+                <option value="99">Other</option>
+              </select>
+            </label>
+            <label>Result Type
+              <select id="hsc_result_type">
+                <option value="1">1st Division</option>
+                <option value="2">2nd Division</option>
+                <option value="3">3rd Division</option>
+                <option value="4">GPA (out of 4)</option>
+                <option value="5">GPA (out of 5)</option>
+              </select>
+            </label>
+            <label id="hscResultLabel" class="hidden">GPA
+              <input type="text" id="hsc_result" placeholder="4.80">
+            </label>
+            <label>Passing Year
+              <input type="text" id="hsc_year" placeholder="2018">
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <!-- Graduation -->
+      <details>
+        <summary>🎓 Graduation</summary>
+        <div class="fields">
+          <div class="row">
+            <label>Exam Type
+              <select id="gra_exam">
+                <option value="1">BSc Engineering</option>
+                <option value="2">BSc Agriculture</option>
+                <option value="3">MBBS / BDS</option>
+                <option value="4">Honors</option>
+                <option value="5">Pass Course</option>
+                <option value="6">Fazil</option>
+                <option value="7">BBA</option>
+                <option value="8">Graduation Equivalent</option>
+              </select>
+            </label>
+            <label>Passing Year
+              <input type="text" id="gra_year" placeholder="2022">
+            </label>
+            <label>Duration
+              <select id="gra_duration">
+                <option value="03">3 Years</option>
+                <option value="04">4 Years</option>
+                <option value="05">5 Years</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>University / Institute Code
+              <input type="text" id="gra_institute" placeholder="e.g. 168 = Dhaka University">
+            </label>
+            <label>Subject Code
+              <input type="text" id="gra_subject" placeholder="e.g. 114 = Computer Science">
+            </label>
+          </div>
+          <div class="row">
+            <label>Result Type
+              <select id="gra_result_type">
+                <option value="1">1st Class</option>
+                <option value="2">2nd Class</option>
+                <option value="4">CGPA (out of 4)</option>
+                <option value="5">CGPA (out of 5)</option>
+                <option value="6">Passed</option>
+              </select>
+            </label>
+            <label id="graResultLabel" class="hidden">CGPA
+              <input type="text" id="gra_result" placeholder="3.75">
+            </label>
+          </div>
+        </div>
+      </details>
+
+    </form>
+  </div>
+
+  <div class="toolbar">
+    <div id="status" class="status"></div>
+    <button id="saveBtn" type="button" class="primary">💾 Save Settings</button>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
