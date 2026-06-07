@@ -65,12 +65,17 @@ function fillTeletalkForm(userData) {
   if (!$) return { success: false, error: "jQuery not found on page" };
 
   function setInput(id, value) {
+    if (!value) return;
     const el = document.getElementById(id);
     if (!el) return;
-    const setter =
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set ||
-      Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set;
-    if (setter) setter.call(el, value); else el.value = value;
+    try {
+      const setter =
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set ||
+        Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")?.set;
+      if (setter) setter.call(el, value); else el.value = value;
+    } catch (e) {
+      el.value = value;
+    }
     el.dispatchEvent(new Event("input", { bubbles: true }));
     el.dispatchEvent(new Event("change", { bubbles: true }));
     $(el).trigger("change");
@@ -236,8 +241,12 @@ function fillTeletalkForm(userData) {
   return (async () => {
     let completed = 0;
     for (const step of steps) {
-      await step.fn();
-      if (step.delay) await wait(step.delay);
+      try {
+        await step.fn();
+        if (step.delay) await wait(step.delay);
+      } catch (e) {
+        console.warn("⚠️ Step failed:", e.message);
+      }
       completed++;
     }
     return { success: true, steps: completed };
