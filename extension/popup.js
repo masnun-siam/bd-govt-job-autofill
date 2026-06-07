@@ -98,6 +98,13 @@ function fillTeletalkForm(userData) {
     { fn: () => setInput("dob", d.dob) },
     { fn: () => setSelect("religion", d.religion) },
     { fn: () => setSelect("gender", d.gender) },
+    // === NID / Birth Reg / Passport ===
+    { fn: () => setSelect("nid", d.nid), delay: 200 },
+    { fn: () => { if (d.nid === "1") setInput("nid_no", d.nid_no); } },
+    { fn: () => setSelect("breg", d.breg), delay: 200 },
+    { fn: () => { if (d.breg === "1") setInput("breg_no", d.breg_no); } },
+    { fn: () => setSelect("passport", d.passport), delay: 200 },
+    { fn: () => { if (d.passport === "1") setInput("passport_no", d.passport_no); } },
     { fn: () => setSelect("marital_status", d.marital_status), delay: 300 },
     { fn: () => { if (d.marital_status === "Married") setInput("spouse_name", d.spouse_name); } },
     { fn: () => setInput("mobile", d.mobile) },
@@ -199,6 +206,31 @@ function fillTeletalkForm(userData) {
     },
     { fn: () => { if (d.gra_result_type === "4" || d.gra_result_type === "5") setInput("gra_result", d.gra_result); } },
     { fn: () => setSelect("gra_duration", d.gra_duration) },
+
+    // === Masters ===
+    { fn: () => {
+        const el = document.getElementById("mas_exam");
+        if (el) { el.value = d.mas_exam || ""; el.onchange(); }
+      }, delay: 1000
+    },
+    { fn: () => {
+        const el = document.getElementById("mas_institute");
+        if (el) { el.value = d.mas_institute || ""; el.onchange(); }
+      }, delay: 500
+    },
+    { fn: () => {
+        const el = document.getElementById("mas_subject");
+        if (el) { el.value = d.mas_subject || ""; el.onchange(); }
+      }, delay: 300
+    },
+    { fn: () => setSelect("mas_year", d.mas_year) },
+    { fn: () => {
+        const el = document.getElementById("mas_result_type");
+        if (el) { el.value = d.mas_result_type || ""; el.onchange(); }
+      }, delay: 300
+    },
+    { fn: () => { if (d.mas_result_type === "4" || d.mas_result_type === "5") setInput("mas_result", d.mas_result); } },
+    { fn: () => setSelect("mas_duration", d.mas_duration) },
   ];
 
   return (async () => {

@@ -21,6 +21,13 @@ const USER_DATA = {
   religion: "1",               // 1=Islam, 2=Hinduism, 3=Buddhism, 4=Christianity, 5=Other
   gender: "Male",              // Male, Female, Third Gender
 
+  nid: "1",                    // 1=Yes, 0=No
+  nid_no: "1234567890123",      // Required if Yes
+  breg: "0",                   // 1=Yes, 0=No
+  breg_no: "",                 // Required if Yes
+  passport: "0",               // 1=Yes, 0=No
+  passport_no: "",             // Required if Yes
+
   marital_status: "Single",    // Single, Married, Other
   spouse_name: "",              // Required if Married
 
@@ -78,6 +85,15 @@ const USER_DATA = {
   gra_result_type: "4",        // 1=1st Class, 2=2nd Class, 4=CGPA(out of 4), 5=CGPA(out of 5), 6=Passed
   gra_result: "3.75",
   gra_duration: "04",          // 03=3yr, 04=4yr, 05=5yr
+
+  // --- Masters/Equivalent (optional) ---
+  mas_exam: "",                // 1=MA, 2=MSS, 3=MSc, 4=MCom, 5=MBA, 6=LLM, 8=Kamil, 10=Eq
+  mas_institute: "",           // e.g. 240=National University
+  mas_year: "",
+  mas_subject: "",             // e.g. 139=Mathematics
+  mas_result_type: "",         // 1=1st Class, 2=2nd, 3=3rd, 4=CGPA/4, 5=CGPA/5
+  mas_result: "",
+  mas_duration: "",            // 01=1yr, 02=2yr, 03=3yr, 1.5, 2.5, 03+
 };
 
 // ============================================================
@@ -145,7 +161,14 @@ function fillBasicInfo(d) {
     // nationality already defaults to Bangladeshi
     { fn: () => setSelect("religion", d.religion) },
     { fn: () => setSelect("gender", d.gender) },
-    // Set marital status → onChangeId toggles spouse name field visibility
+    // NID / Birth Reg / Passport
+    { fn: () => setSelect("nid", d.nid), delay: 200 },
+    { fn: () => { if (d.nid === "1") setInput("nid_no", d.nid_no); } },
+    { fn: () => setSelect("breg", d.breg), delay: 200 },
+    { fn: () => { if (d.breg === "1") setInput("breg_no", d.breg_no); } },
+    { fn: () => setSelect("passport", d.passport), delay: 200 },
+    { fn: () => { if (d.passport === "1") setInput("passport_no", d.passport_no); } },
+    // Marital status → onChangeId toggles spouse name field visibility
     {
       fn: () => setSelect("marital_status", d.marital_status),
       delay: 300,
@@ -326,6 +349,34 @@ function fillGraduation(d) {
   ];
 }
 
+function fillMasters(d) {
+  return [
+    { fn: () => {
+        const el = document.getElementById("mas_exam");
+        if (el) { el.value = d.mas_exam || ""; el.onchange(); }
+      }, delay: 1000
+    },
+    { fn: () => {
+        const el = document.getElementById("mas_institute");
+        if (el) { el.value = d.mas_institute || ""; el.onchange(); }
+      }, delay: 500
+    },
+    { fn: () => {
+        const el = document.getElementById("mas_subject");
+        if (el) { el.value = d.mas_subject || ""; el.onchange(); }
+      }, delay: 300
+    },
+    { fn: () => setSelect("mas_year", d.mas_year) },
+    { fn: () => {
+        const el = document.getElementById("mas_result_type");
+        if (el) { el.value = d.mas_result_type || ""; el.onchange(); }
+      }, delay: 300
+    },
+    { fn: () => { if (d.mas_result_type === "4" || d.mas_result_type === "5") setInput("mas_result", d.mas_result); } },
+    { fn: () => setSelect("mas_duration", d.mas_duration) },
+  ];
+}
+
 // ============================================================
 // Main Orchestrator
 // ============================================================
@@ -341,6 +392,7 @@ async function fillForm(data) {
     ...fillSSC(d),
     ...fillHSC(d),
     ...fillGraduation(d),
+    ...fillMasters(d),
   ];
 
   let completed = 0;

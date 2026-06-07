@@ -649,7 +649,9 @@ const ALL_UPAZILAS = [
 
 const FIELDS_TO_SAVE = [
   "name", "name_bn", "father", "father_bn", "mother", "mother_bn", "dob",
-  "religion", "gender", "marital_status", "spouse_name",
+  "religion", "gender",
+  "nid", "nid_no", "breg", "breg_no", "passport", "passport_no",
+  "marital_status", "spouse_name",
   "mobile", "email", "quota", "quota_details", "dep_status",
   "present_careof", "present_village", "present_district", "present_upazila",
   "present_post", "present_postcode",
@@ -659,6 +661,7 @@ const FIELDS_TO_SAVE = [
   "ssc_exam", "ssc_roll", "ssc_board", "ssc_group", "ssc_result_type", "ssc_result", "ssc_year",
   "hsc_exam", "hsc_roll", "hsc_board", "hsc_group", "hsc_result_type", "hsc_result", "hsc_year",
   "gra_exam", "gra_institute", "gra_year", "gra_subject", "gra_result_type", "gra_result", "gra_duration",
+  "mas_exam", "mas_institute", "mas_year", "mas_subject", "mas_result_type", "mas_result", "mas_duration",
 ];
 
 // ============================================================
@@ -741,6 +744,10 @@ async function loadSettings() {
   toggleResultField("ssc_result_type", "sscResultLabel");
   toggleResultField("hsc_result_type", "hscResultLabel");
   toggleResultField("gra_result_type", "graResultLabel");
+  toggleResultField("mas_result_type", "masResultLabel");
+  toggleIdField("nid", "nidNoLabel");
+  toggleIdField("breg", "bregNoLabel");
+  toggleIdField("passport", "passportNoLabel");
   toggleQuotaDetails();
 }
 
@@ -780,6 +787,10 @@ function toggleQuotaDetails() {
   $("quota").value !== "8" ? show("quotaDetailsLabel") : hide("quotaDetailsLabel");
 }
 
+function toggleIdField(selectId, labelId) {
+  $(selectId).value === "1" ? show(labelId) : hide(labelId);
+}
+
 // ============================================================
 // Event listeners
 // ============================================================
@@ -794,6 +805,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   $("ssc_result_type").addEventListener("change", () => toggleResultField("ssc_result_type", "sscResultLabel"));
   $("hsc_result_type").addEventListener("change", () => toggleResultField("hsc_result_type", "hscResultLabel"));
   $("gra_result_type").addEventListener("change", () => toggleResultField("gra_result_type", "graResultLabel"));
+  $("mas_result_type").addEventListener("change", () => toggleResultField("mas_result_type", "masResultLabel"));
+  $("nid").addEventListener("change", () => toggleIdField("nid", "nidNoLabel"));
+  $("breg").addEventListener("change", () => toggleIdField("breg", "bregNoLabel"));
+  $("passport").addEventListener("change", () => toggleIdField("passport", "passportNoLabel"));
 
   // District → Upazila cascading
   $("present_district").addEventListener("change", function () {
